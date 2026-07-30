@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration - DSouth Café</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff6600;
+            margin-bottom: 24px;
+            font-size: 28px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .messages ul {
+            list-style: none;
+        }
+
+        .messages li {
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            font-size: 14px;
+        }
+
+        .messages li.error {
+            background: #fde2e2;
+            color: #8b1c1c;
+            border-color: #f5c2c2;
+        }
+
+        .messages li.success {
+            background: #e6f7e6;
+            color: #1b5e20;
+            border-color: #c8e6c9;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #ff6600;
+            box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff6600 0%, #ff8c00 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(255, 102, 0, 0.25);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 18px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .footer-text a {
+            color: #ff6600;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Register for DSouth Café</h2>
+
+    {% if messages %}
+    <div class="messages">
+        <ul>
+            {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input id="name" type="text" name="name" placeholder="Enter full name" value="{{ name|default:'' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input id="email" type="email" name="email" placeholder="Enter email" value="{{ email|default:'' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="mobile">Mobile Number</label>
+            <input id="mobile" type="text" name="mobile" placeholder="Enter mobile number" maxlength="10" value="{{ mobile|default:'' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="3" placeholder="Enter address" required>{{ address|default:'' }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" placeholder="Enter password" required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input id="confirm_password" type="password" name="confirm_password" placeholder="Confirm password" required>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p class="footer-text">
+        Already have an account? <a href="{% url 'login' %}">Login here</a>
+    </p>
+</div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+            margin:0;
+        }
+
+        h1{
+            text-align:center;
+            background:orange;
+            color:white;
+            padding:20px;
+            margin:0;
+        }
+
+        .container{
+            width:80%;
+            margin:40px auto;
+        }
+
+        .card{
+            width:250px;
+            background:white;
+            display:inline-block;
+            margin:15px;
+            padding:20px;
+            text-align:center;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        .card h2{
+            color:green;
+        }
+
+        .card a{
+            text-decoration:none;
+            background:orange;
+            color:white;
+            padding:10px 20px;
+            border-radius:5px;
+        }
+
+        .card a:hover{
+            background:green;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h1>☕ Cafe Management System</h1>
+
+<h2 style="text-align:center;">
+    Welcome, {{ request.user.first_name }}
+</h2>
+
+<div class="container">
+
+    <div class="card">
+        <h2>👤 Profile</h2>
+        <p>View and update your profile.</p>
+        <a href="{% url 'profile' %}">Open</a>
+    </div>
+
+    <div class="card">
+        <h2>🍽 Food Menu</h2>
+        <p>Browse all food items.</p>
+        <a href="{% url 'menu' %}">Open</a>
+    </div>
+
+    <div class="card">
+        <h2>🛒 My Cart</h2>
+        <p>View selected food items.</p>
+        <a href="{% url 'cart' %}">Open</a>
+    </div>
+
+    <div class="card">
+        <h2>📦 Orders</h2>
+        <p>View your order history.</p>
+        <a href="{% url 'orders' %}">Open</a>
+    </div>
+
+    <div class="card">
+        <h2>🎁 Coupons</h2>
+        <p>Check available offers.</p>
+        <a href="{% url 'coupons' %}">Open</a>
+    </div>
+
+    <div class="card">
+        <h2>🚪 Logout</h2>
+        <p>Logout from your account.</p>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+
+</div>
+
+</body>
+</html>

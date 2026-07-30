@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - DSouth Café</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #ff6600;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .messages li {
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+        }
+
+        .messages li.error {
+            background: #fde2e2;
+            color: #8b1c1c;
+        }
+
+        .messages li.success {
+            background: #e6f7e6;
+            color: #1b5e20;
+        }
+
+        .profile-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .profile-item {
+            margin-bottom: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-label {
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 5px;
+        }
+
+        .profile-value {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        button, a.btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-edit {
+            background: #ff6600;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #ff8c00;
+        }
+
+        .btn-back {
+            background: #ddd;
+            color: #333;
+        }
+
+        .btn-back:hover {
+            background: #ccc;
+        }
+
+        form {
+            display: none;
+        }
+
+        form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #ff6600;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>👤 My Profile</h1>
+
+    {% if messages %}
+    <div class="messages">
+        <ul>
+            {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <div class="profile-section" id="view-profile">
+        <div class="profile-item">
+            <div class="profile-label">Name</div>
+            <div class="profile-value">{{ request.user.first_name }}</div>
+        </div>
+        <div class="profile-item">
+            <div class="profile-label">Email</div>
+            <div class="profile-value">{{ request.user.email }}</div>
+        </div>
+        <div class="profile-item">
+            <div class="profile-label">Mobile</div>
+            <div class="profile-value">{{ profile.mobile }}</div>
+        </div>
+        <div class="profile-item">
+            <div class="profile-label">Address</div>
+            <div class="profile-value">{{ profile.address }}</div>
+        </div>
+    </div>
+
+    <form method="POST" id="edit-form" class="active" action="{% url 'edit_profile' %}">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input id="name" type="text" value="{{ request.user.first_name }}" readonly>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" value="{{ request.user.email }}" readonly>
+        </div>
+        <div class="form-group">
+            <label for="mobile">Mobile Number</label>
+            <input id="mobile" type="text" name="mobile" value="{{ profile.mobile }}" required>
+        </div>
+        <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="4" required>{{ profile.address }}</textarea>
+        </div>
+        <div class="button-group">
+            <button type="submit" class="btn-edit">Save Changes</button>
+            <a href="{% url 'dashboard' %}" class="btn btn-back">Cancel</a>
+        </div>
+    </form>
+
+    <div class="button-group" id="view-buttons">
+        <a href="{% url 'edit_profile' %}" class="btn btn-edit">Edit Profile</a>
+        <a href="{% url 'dashboard' %}" class="btn btn-back">Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>
